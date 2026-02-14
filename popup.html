@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptStash</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <h1>PromptStash</h1>
+      </div>
+      <button id="btn-add" class="btn-icon" title="New Prompt">+</button>
+    </header>
+
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Search prompts..." autocomplete="off">
+    </div>
+
+    <div class="tags-bar" id="tags-bar"></div>
+
+    <div id="prompt-list" class="prompt-list"></div>
+
+    <!-- Add/Edit Form -->
+    <div id="form-overlay" class="overlay hidden">
+      <div class="form-card">
+        <h2 id="form-title">New Prompt</h2>
+        <input type="text" id="input-name" placeholder="Prompt name" maxlength="100">
+        <textarea id="input-content" placeholder="Your prompt text...&#10;&#10;Use {{variable}} for template variables" rows="6"></textarea>
+        <input type="text" id="input-tags" placeholder="Tags (comma separated)">
+        <div class="form-actions">
+          <button id="btn-cancel" class="btn-secondary">Cancel</button>
+          <button id="btn-save" class="btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Variable Fill Form -->
+    <div id="var-overlay" class="overlay hidden">
+      <div class="form-card">
+        <h2>Fill Variables</h2>
+        <div id="var-fields"></div>
+        <div class="form-actions">
+          <button id="btn-var-cancel" class="btn-secondary">Cancel</button>
+          <button id="btn-var-insert" class="btn-primary">Copy & Insert</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span class="prompt-count" id="prompt-count">0 prompts</span>
+      <div class="footer-actions">
+        <button id="btn-export" class="btn-small" title="Export">📤</button>
+        <button id="btn-import" class="btn-small" title="Import">📥</button>
+        <input type="file" id="file-import" accept=".json" style="display:none">
+      </div>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
